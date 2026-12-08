@@ -1,0 +1,53 @@
+# LogMon
+
+An open-source battery monitor for the Raspberry Pi. LogMon reads battery fuel gauges / BMS chips and shows
+live cards, history charts, operating events, energy summaries and alerts. It records sessions to disk so that
+long tests can be reviewed and replayed later.
+
+**Status:** v2. Works today with the **Analog Devices MAX17332** over I²C (two batteries), and with an
+nRF54L15 device streaming telemetry over UART or Bluetooth LE. Support for **any I²C BMS chip** and **any number
+of batteries** is planned: see [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+## What it does
+
+- **Live dashboard:** one card per battery (voltage, current, state of charge, temperature, FET and protection
+  status), plus charger and link status.
+- **History:** zoomable charts over the whole session.
+- **Analysis:** charging / discharging / idle events, energy and round-trip efficiency, capacity estimate,
+  time-to-empty / time-to-full, alerts (temperature, low charge, stalled data).
+- **Sources:** I²C directly from the Pi (`/dev/i2c-N`), UART log lines, Bluetooth LE (Nordic UART Service), or a
+  BLE bridge; replay of recorded sessions.
+- **Recording:** compact project/session storage with crash recovery; optional raw/CSV/JSONL copies.
+
+## Quick start (Raspberry Pi OS 64-bit, desktop)
+
+```sh
+sudo apt install -y python3-venv libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-rpi5.txt
+./run_logmon_v2_rpi.sh
+```
+
+Full setup, I²C wiring and connection options: [`README_RPI5.md`](README_RPI5.md).
+Register notes for the MAX17332: [`docs/MAX17332_REGISTERS.md`](docs/MAX17332_REGISTERS.md).
+
+Run the tests:
+
+```sh
+.venv/bin/python -m pytest -q
+```
+
+## Safety: please read
+
+LogMon can **write** to a MAX17332 (host control, charge heartbeat, ship mode). Wrong writes to a battery
+protection chip can disable protection or stop a pack from charging or discharging. These controls are off
+by default, every write is logged, and the code refuses writes it can't confirm. Still:
+
+- use the control features only if you understand the chip and your pack;
+- never leave a lithium pack charging unattended on a test setup;
+- the software comes with **no warranty** (see the licence).
+
+## Licence
+
+[MIT](LICENSE). The `reference/arduino_max17332` folder is third-party code under the Mozilla Public License
+2.0 (its own `LICENSE` file applies).

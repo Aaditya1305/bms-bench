@@ -1,0 +1,13 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# local edit backups (kept on the Pi, not in the repo)
+*.before-*
+# recorded battery data and flash logs (owner's choice: not published)
+logmon_window.csv
+logs/
+*.csv
+# old local backup archive (kept on the Pi)
+rollback_backup_*.tar.gz
