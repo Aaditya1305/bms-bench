@@ -1,5 +1,7 @@
 # LogMon
 
+[![tests](https://github.com/jizzzzz/logmon/actions/workflows/tests.yml/badge.svg)](https://github.com/jizzzzz/logmon/actions/workflows/tests.yml)
+
 An open-source battery monitor for the Raspberry Pi. LogMon reads battery fuel gauges / BMS chips and shows
 live cards, history charts, operating events, energy summaries and alerts. It records sessions to disk so that
 long tests can be reviewed and replayed later.
