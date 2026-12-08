@@ -81,7 +81,7 @@ numbers, but it can never change a battery's protection settings.
 
 | Phase | Work | Done when |
 | --- | --- | --- |
-| 0 | **Public release of today's LogMon** (MAX17332, 2 batteries): README, licence, roadmap | Repo public on the owner's OK |
+| 0 | **Public release of today's LogMon as BMS Bench** (MAX17332, 2 batteries): README, licence, roadmap | Repo public on the owner's OK |
 | 1 | **N batteries in the core:** remove the fixed b1/b2 layout from sources, storage and analysis; driver interface (probe, read, capabilities, optional controls); MAX17332 moved behind it; old sessions still open | All existing tests pass; new tests with 1, 3 and 20 simulated batteries |
 | 2 | **GUI for N batteries:** the three layouts, names, pack grouping, alerts-first | Screenshots at 2, 8 and 30 batteries |
 | 3 | **Profiles:** schema, generic read-only register driver, "+ Add BMS" with validation and probe; nPM1300 built-in | A profile for a second chip works on real hardware |
@@ -92,7 +92,7 @@ numbers, but it can never change a battery's protection settings.
 
 ## 6. Open questions
 
-- Project name for the public release (LogMon is generic and used by other tools).
+- ~~Project name~~: decided 8 Dec 2026: **BMS Bench** (repo `jizzzzz/bms-bench`). Renaming the Python package `logmon` comes later.
 - nPM1300 state of charge: can Nordic's fuel-gauge algorithm be used from Python, and under what licence?
 - Should verified community profiles ever be allowed to write (e.g. a simple "ship mode")? Proposed: no, only
   built-in drivers.

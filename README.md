@@ -1,8 +1,8 @@
-# LogMon
+# BMS Bench
 
-[![tests](https://github.com/jizzzzz/logmon/actions/workflows/tests.yml/badge.svg)](https://github.com/jizzzzz/logmon/actions/workflows/tests.yml)
+[![tests](https://github.com/jizzzzz/bms-bench/actions/workflows/tests.yml/badge.svg)](https://github.com/jizzzzz/bms-bench/actions/workflows/tests.yml)
 
-An open-source battery monitor for the Raspberry Pi. LogMon reads battery fuel gauges / BMS chips and shows
+An open-source battery monitor for the Raspberry Pi (formerly LogMon). BMS Bench reads battery fuel gauges / BMS chips and shows
 live cards, history charts, operating events, energy summaries and alerts. It records sessions to disk so that
 long tests can be reviewed and replayed later.
 
@@ -20,6 +20,8 @@ of batteries** is planned: see [`docs/ROADMAP.md`](docs/ROADMAP.md).
 - **Sources:** I²C directly from the Pi (`/dev/i2c-N`), UART log lines, Bluetooth LE (Nordic UART Service), or a
   BLE bridge; replay of recorded sessions.
 - **Recording:** compact project/session storage with crash recovery; optional raw/CSV/JSONL copies.
+
+The Python package and command are still called `logmon` (`python -m logmon gui`); they'll be renamed in a later phase.
 
 ## Quick start (Raspberry Pi OS 64-bit, desktop)
 
@@ -41,7 +43,7 @@ Run the tests:
 
 ## Safety: please read
 
-LogMon can **write** to a MAX17332 (host control, charge heartbeat, ship mode). Wrong writes to a battery
+BMS Bench can **write** to a MAX17332 (host control, charge heartbeat, ship mode). Wrong writes to a battery
 protection chip can disable protection or stop a pack from charging or discharging. These controls are off
 by default, every write is logged, and the code refuses writes it can't confirm. Still:
 

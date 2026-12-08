@@ -255,7 +255,7 @@ class ProjectBrowserDialog(QtWidgets.QDialog):
 
     def __init__(self, root, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("LogMon projects")
+        self.setWindowTitle("BMS Bench projects")
         self.resize(900, 480)
         self.root = Path(root)
         self.projects = []
@@ -364,7 +364,7 @@ class FirstRunSetupDialog(QtWidgets.QDialog):
 
     def __init__(self, default_root, ports=None, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("LogMon first-time setup")
+        self.setWindowTitle("BMS Bench first-time setup")
         self.setModal(True)
         self.resize(560, 360)
         ports = list(ports or [])

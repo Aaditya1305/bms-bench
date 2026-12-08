@@ -99,7 +99,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.capacity = {1: (cfg.reference_capacity_mah, "reference"), 2: (cfg.reference_capacity_mah, "reference")}
         self.last_analysis = 0.0
         self.processing_errors = 0
-        self.setWindowTitle(f"logmon {__version__} — nRF54L15 battery rig")
+        self.setWindowTitle(f"BMS Bench {__version__}")
         self.setWindowIcon(app_icon())
         self.setAcceptDrops(True)
         self.resize(1600, 1000)
@@ -719,7 +719,7 @@ class MainWindow(QtWidgets.QMainWindow):
             return
         project, session = pending[0]
         box = QtWidgets.QMessageBox(self)
-        box.setWindowTitle("Unfinished LogMon session")
+        box.setWindowTitle("Unfinished BMS Bench session")
         box.setText(f"Unfinished session found\n\nProject: {project.name}\nSession: {session.name}\n"
                     f"Status: {session.state}\nLast update: {session.updated_at}")
         box.setInformativeText("Starting a new session or project will close this unfinished session.")
