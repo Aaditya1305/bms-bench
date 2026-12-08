@@ -1,0 +1,34 @@
+name: BMS chip request
+description: Ask for support for a BMS / fuel-gauge chip
+labels: [bms-support]
+body:
+  - type: input
+    id: chip
+    attributes:
+      label: Chip
+      description: Maker and part number, e.g. TI BQ27441
+    validations:
+      required: true
+  - type: input
+    id: datasheet
+    attributes:
+      label: Datasheet link
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Interface
+      options: [I²C, SMBus / SBS, UART, CAN, RS-485 / Modbus, Bluetooth, Other]
+    validations:
+      required: true
+  - type: checkboxes
+    id: hw
+    attributes:
+      label: Hardware
+      options:
+        - label: I have this chip and can test on real hardware
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else (pack configuration, board, what you want to see)

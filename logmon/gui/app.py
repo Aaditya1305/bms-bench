@@ -203,8 +203,8 @@ class MainWindow(QtWidgets.QMainWindow):
         bar.setObjectName("toolbar")
         h = QtWidgets.QHBoxLayout(bar)
         h.setContentsMargins(12, 8, 12, 8)
-        brand = QtWidgets.QLabel(f"<b style='font-size:14pt'>logmon</b> <span style='color:{tok('muted')}'>"
-                                 f"nRF54L15 battery rig</span>")
+        brand = QtWidgets.QLabel(f"<b style='font-size:14pt'>BMS Bench</b> <span style='color:{tok('muted')}'>"
+                                 f"battery monitor</span>")
         h.addWidget(brand)
         h.addSpacing(16)
         h.addWidget(QtWidgets.QLabel("Source"))
